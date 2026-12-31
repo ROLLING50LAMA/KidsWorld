@@ -2,6 +2,8 @@
 
 An interactive, browser-based educational web application for children featuring audio-assisted alphabets, numbers, colors, short stories, and mini-games built with HTML, CSS, and Vanilla JavaScript.
 
+**Live Demo (GitHub Pages):** https://rolling50lama.github.io/KidsWorld/
+
 ## Features
 
 - **Alphabets (`alphabets.html`):** Interactive A–Z cards with spoken audio (`assets/audio/*.wav`) and visual cues.
