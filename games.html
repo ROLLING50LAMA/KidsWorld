@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Games - Kid's World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎮 Games - Kid's World</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="alphabets.html">Alphabets</a>
+        <a href="numbers.html">Numbers</a>
+        <a href="colors.html">Colors</a>
+        <a href="games.html">Games</a>
+        <a href="stories.html#storiesTop">Stories</a>
+        <button id="darkToggle" class="dark-toggle">🌙</button>
+
+    </nav>
+
+    <div class="games-layout">
+
+        <hr>
+        <div class="game-nav">
+            <button onclick="scrollToGame('colors-game')">🎨 Colors</button>
+            <button onclick="scrollToGame('images-game')">🖼️ Images</button>
+            <button onclick="scrollToGame('shapes-game')">🔺 Shapes</button>
+            <button onclick="scrollToGame('mixer-game')">🧪 Color Mixer</button>
+        </div>
+
+        <hr>
+        <section class="content">
+        <!-- LISTEN AND CLICK GAME -->
+        <section class="listen-click" id="colors-game">
+            <h2>🎧 Listen and Click (Colors)</h2>
+            <p>Listen carefully and click the correct color</p>
+
+            <button onclick="playQuestion()">🔊 Listen</button>
+
+            <div class="options colors-options">
+                <button class="color-btn red" onclick="checkAnswer('red', this)">Red</button>
+                <button class="color-btn blue" onclick="checkAnswer('blue', this)">Blue</button>
+                <button class="color-btn yellow" onclick="checkAnswer('yellow', this)">Yellow</button>
+                <button class="color-btn green" onclick="checkAnswer('green', this)">Green</button>
+            </div>
+
+            <p id="result"></p>
+        </section>
+
+        <br><br><br><br>
+        <hr>
+        <section class="listen-click" id="images-game">
+            <h2>🖼️ Listen and Click (Images)</h2>
+
+            <button onclick="playImageQuestion()">🔊 Listen</button>
+
+            <div class="options image-options">
+                <img src="assets/images/apple.png" onclick="checkImage('apple', this)">
+                <img src="assets/images/banana.png" onclick="checkImage('banana', this)">
+                <img src="assets/images/orange.png" onclick="checkImage('orange', this)">
+            </div>
+
+            <p id="imageResult"></p>
+        </section>
+        <br><br><br><br>
+        <hr>
+        <section class="listen-click" id="shapes-game">
+            <h2>🔺 Listen and Click (Shapes)</h2>
+
+            <button onclick="playShapeQuestion()">🔊 Listen</button>
+
+            <div class="options shape-options">
+                <div class="shape circle" onclick="checkShape('circle', this)"></div>
+                <div class="shape square" onclick="checkShape('square', this)"></div>
+                <div class="shape triangle" onclick="checkShape('triangle', this)"></div>
+            </div>
+
+            <p id="shapeResult"></p>
+        </section>
+        <br><br><br><br>
+        <hr>
+        <!-- COLOR MIXER GAME -->
+        <section id="mixer-game">
+            <h2>🧪 Color Mixer</h2>
+
+            <div class="mixer-buttons">
+                <div class="color-circle red" onclick="selectMixer('red')"></div>
+                <div class="color-circle yellow" onclick="selectMixer('yellow')"></div>
+                <div class="color-circle blue" onclick="selectMixer('blue')"></div>
+            </div>
+
+            <div id="mixResult" class="mix-box"></div>
+            <br><br><br><br>
+        </section>
+        </section>
+
+        <br><br><br><br>
+    </div>
+
+    <footer>
+        <p>© 2025 Kid's World</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

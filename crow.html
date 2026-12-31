@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Thirsty Crow</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bg: #FFF6D9;
+            --text: #333;
+            --card-bg: #ffffff;
+            --card-text: #222;
+            --moral-bg: #e6ffe6;
+            --moral-border: #32cd32;
+            --moral-text: #145214;
+        }
+
+        body.dark-mode {
+            --bg: #121212;
+            --text: #f1f1f1;
+            --card-bg: #1e1e1e;
+            --card-text: #f1f1f1;
+            --moral-bg: #1b3a2a;
+            --moral-border: #32cd32;
+            --moral-text: #eaffea;
+        }
+
+        .story-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-container img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .story-text {
+            font-size: 22px;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+        }
+
+        .story-buttons {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .story-buttons button {
+            font-size: 20px;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            background-color: #87ceeb;
+        }
+
+        .story-buttons button:hover {
+            background-color: #00bfff;
+        }
+
+        .moral-box {
+            background-color: var(--moral-bg);
+            border-left: 8px solid var(--moral-border);
+            color: var(--moral-text);
+            padding: 20px;
+            font-size: 22px;
+            margin-top: 30px;
+            border-radius: 10px;
+        }
+
+        body.dark-mode .moral-box {
+            box-shadow: 0 0 15px rgba(50, 205, 50, 0.35);
+        }
+
+
+        .back-btn {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .back-btn a {
+            text-decoration: none;
+            font-size: 20px;
+            padding: 12px 25px;
+            background-color: #ff69b4;
+            color: white;
+            border-radius: 15px;
+        }
+
+        .back-btn a:hover {
+            background-color: #ff1493;
+        }
+
+        .story-layout {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .story-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .story-image img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .story-text {
+            flex: 2;
+        }
+
+        @media (max-width: 768px) {
+            .story-layout {
+                flex-direction: column;
+            }
+        }
+        .story-image {
+            position: sticky;
+            top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📖 The Thirsty Crow</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="alphabets.html">Alphabets</a>
+        <a href="numbers.html">Numbers</a>
+        <a href="colors.html">Colors</a>
+        <a href="games.html">Games</a>
+        <a href="stories.html#storiesTop">Stories</a>
+        <button id="darkToggle" class="dark-toggle">🌙</button>
+
+    </nav>
+
+    <div class="story-container">
+
+        <div class="story-layout">
+
+            <div class="story-image">
+                <img src="assets/images/crow.png" alt="The Thirsty Crow">
+                <div class="story-buttons">
+                    <button onclick="playStory('crow')">🔊 Listen</button>
+                </div>
+            </div>
+
+            <div class="story-text" id="storyText">
+
+
+                <p data-time="0">
+                    It was a hot summer day.
+                    A thirsty crow was flying here and there in search of water.
+                </p>
+
+                <p data-time="8">
+                    After a long time, the crow saw a pot with a little water in it.
+                    The crow tried to drink the water.
+                </p>
+
+                <p data-time="16">
+                    But the water level was too low.
+                    The crow could not reach the water with its beak.
+                </p>
+
+                <p data-time="21">
+                    The crow looked around and saw some small stones.
+                    An idea came into its mind.
+                </p>
+
+                <p data-time="29">
+                    The crow picked up the stones one by one and dropped them into the pot.
+                    Slowly, the water level rose up.
+                </p>
+
+                <p data-time="38">
+                    The crow drank the water happily and flew away.
+                </p>
+
+            </div>
+        </div>
+
+
+        <div class="moral-box">
+            ⭐ <strong>Moral:</strong> Where there is a will, there is a way.
+        </div>
+
+        <div class="back-btn">
+            <a href="stories.html">⬅ Back to Stories</a>
+        </div>
+
+    </div>
+
+
+    <script>
+        function playStory(storyName) {
+
+            const audio = new Audio("assets/audio/" + storyName + ".mp3");
+            const paragraphs = document.querySelectorAll("#storyText p");
+
+            paragraphs.forEach(p => p.classList.remove("active"));
+
+            audio.play();
+
+            audio.ontimeupdate = () => {
+                let currentTime = audio.currentTime;
+
+                paragraphs.forEach((p, index) => {
+                    let start = parseFloat(p.dataset.time);
+                    let next = index < paragraphs.length - 1
+                        ? parseFloat(paragraphs[index + 1].dataset.time)
+                        : audio.duration;
+
+                    if (currentTime >= start && currentTime < next) {
+                        paragraphs.forEach(x => x.classList.remove("active"));
+                        p.classList.add("active");
+                    }
+                });
+            };
+
+            audio.onended = () => {
+                paragraphs.forEach(p => p.classList.remove("active"));
+            };
+        }
+    </script>
+    <footer>
+        <p>© 2025 Kid's World</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

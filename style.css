@@ -1,0 +1,666 @@
+/* ========== THEME VARIABLES ========== */
+:root {
+    --bg-main: #FFF6D9;
+    --text-main: #333;
+
+    --header-bg: #FF69B4;
+    --nav-bg: #B2E7F3;
+    --nav-shadow: #5AB0C9;
+
+    --card-bg: #FFEEC8;
+    --highlight: #edcf21;
+}
+
+/* ----------------- BASIC PAGE ----------------- */
+body {
+    font-family: "Comic Sans MS", "Fredoka", Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* ----------------- HEADER ----------------- */
+header {
+    background: var(--header-bg);
+    padding: 25px;
+    color: white;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ----------------- NAV BAR ----------------- */
+nav {
+    margin: 25px 0;
+}
+
+nav a {
+    display: inline-block;
+    background: var(--nav-bg);
+    color: #000;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 0 var(--nav-shadow);
+    transition: transform 0.2s ease, background 0.2s;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    background: #C8F7FF;
+}
+
+/* ----------------- IMAGE GRID ----------------- */
+.image-links h2 {
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    margin: 0 auto;
+    max-width: 900px;
+}
+
+.image-link {
+    width: 260px;
+    background: #FFEEC8;
+    padding: 12px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+.image-link:hover {
+    transform: scale(1.05);
+}
+
+.image-link img {
+    width: 100%;
+    border-radius: 14px;
+}
+
+.image-link span {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* ----------------- CONTENT ----------------- */
+.content {
+    margin: 40px 0;
+}
+
+.content h2 {
+    font-size: 1.6rem;
+}
+
+/* ----------------- FOOTER ----------------- */
+footer {
+    background: #FF69B4;
+    padding: 12px;
+    color: white;
+    margin-top: 40px;
+}
+
+
+.alphabets {
+    margin-top: 30px;
+}
+
+.letters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.letters button {
+    background-color: #98fb98;
+    font-size: 48px;
+    /* BIG alphabet */
+    width: 90px;
+    /* Bigger button */
+    height: 90px;
+    margin: 15px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+.letters button:hover {
+    background-color: #32cd32;
+}
+
+.number-buttons button {
+    background-color: #ffd700;
+    font-size: 48px;
+    width: 90px;
+    height: 90px;
+    margin: 15px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.number-buttons button:hover {
+    background-color: #ffbf00;
+}
+
+.letters button,
+.number-buttons button {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Highlight active alphabet / number */
+.active {
+    background-color: #ff4500;
+    color: white;
+}
+
+/* Bigger pop for alphabets */
+.letters button.active {
+    transform: scale(1.25);
+}
+
+/* Normal pop for numbers */
+.number-buttons button.active {
+    transform: scale(1.1);
+}
+
+.wheel-container {
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 40px auto;
+}
+
+.wheel {
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* Primary wheel (center) */
+.primary-wheel {
+    width: 150px;
+    height: 150px;
+    top: 100px;
+    left: 100px;
+    background: conic-gradient(red 0deg 120deg,
+            yellow 120deg 240deg,
+            blue 240deg 360deg);
+    z-index: 2;
+}
+
+/* Secondary wheel (around it) */
+.secondary-wheel {
+    width: 260px;
+    height: 260px;
+    top: 45px;
+    left: 45px;
+    background: conic-gradient(orange 0deg 120deg,
+            green 120deg 240deg,
+            purple 240deg 360deg);
+    opacity: 0.4;
+    /* initially faded */
+    pointer-events: auto;
+    z-index: 1;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+
+
+.slice {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Correct hit areas */
+.slice.red {
+    clip-path: polygon(50% 50%, 50% 0%, 100% 25%, 75% 50%);
+}
+
+.slice.yellow {
+    clip-path: polygon(50% 50%, 75% 50%, 100% 75%, 50% 100%, 25% 75%);
+}
+
+.slice.blue {
+    clip-path: polygon(50% 50%, 25% 75%, 0% 25%, 50% 0%);
+}
+
+/* Secondary slices clickable regions */
+
+.slice.orange {
+    clip-path: polygon(50% 50%, 50% 0%, 100% 25%, 75% 50%);
+}
+
+.slice.green {
+    clip-path: polygon(50% 50%, 75% 50%, 100% 75%, 50% 100%, 25% 75%);
+}
+
+.slice.purple {
+    clip-path: polygon(50% 50%, 25% 75%, 0% 25%, 50% 0%);
+}
+
+
+.slice:hover {
+    outline: 3px solid black;
+}
+
+.secondary-highlight {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    transform: scale(1.08);
+    transition: all 0.3s ease;
+}
+
+.game-nav {
+    margin: 30px;
+}
+
+.game-nav button {
+    font-size: 18px;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 20px;
+    border: none;
+    background-color: #87ceeb;
+    cursor: pointer;
+}
+
+
+.listen-click button {
+    font-size: 24px;
+    padding: 20px 30px;
+    margin: 15px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+}
+
+.options button {
+    width: 160px;
+}
+
+.color-btn {
+    font-size: 22px;
+    padding: 20px 30px;
+    margin: 15px;
+    border-radius: 15px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* Color buttons ONLY */
+.color-btn.red {
+    background-color: red;
+}
+
+.color-btn.blue {
+    background-color: blue;
+}
+
+.color-btn.yellow {
+    background-color: gold;
+    color: black;
+}
+
+.color-btn.green {
+    background-color: green;
+}
+
+
+/* feedback */
+.correct {
+    box-shadow: 0 0 20px 6px #32cd32;
+}
+
+.wrong {
+    box-shadow: 0 0 20px 6px #ff4d4d;
+}
+
+
+.image-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.image-options img {
+    width: 140px;
+    margin: 15px;
+    padding: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.image-options img.correct {
+    border: 6px solid #32cd32;
+}
+
+.image-options img.wrong {
+    border: 6px solid #ff4d4d;
+}
+
+
+.shape-options {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.shape {
+    width: 120px;
+    height: 120px;
+    margin: 20px;
+    cursor: pointer;
+}
+
+.circle {
+    background: red;
+    border-radius: 50%;
+}
+
+.square {
+    background: blue;
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 60px solid transparent;
+    border-right: 60px solid transparent;
+    border-bottom: 120px solid green;
+}
+
+.shape.correct {
+    outline: 6px solid #32cd32;
+}
+
+.shape.wrong {
+    outline: 6px solid #ff4d4d;
+}
+
+/* ===== COLOR MIXER GAME ===== */
+
+.mixer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px 0;
+}
+
+.color-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Scoped mixer colors */
+.color-circle.red {
+    background-color: red;
+}
+
+.color-circle.yellow {
+    background-color: gold;
+}
+
+.color-circle.blue {
+    background-color: blue;
+}
+
+.mix-box {
+    width: 160px;
+    height: 160px;
+    margin: 30px auto;
+    border-radius: 20px;
+    background-color: #eee;
+    border: 4px dashed #aaa;
+}
+
+.games-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px 40px;
+}
+
+/* LEFT SIDE GAME NAV */
+.game-nav {
+    position: sticky;
+    top: 120px;
+    /* below header + navbar */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: var(--card-bg);
+    padding: 18px;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Buttons */
+.game-nav button {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+
+    background: #ffd966;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.game-nav button:hover {
+    background: #ffca28;
+    transform: scale(1.05);
+}
+
+/* Main content area */
+.content {
+    flex: 1;
+}
+
+
+
+.story-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.story-card {
+    background: #fff;
+    width: 250px;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.story-card img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+.story-card button {
+    margin: 10px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 15px;
+    border: none;
+    background: #ffb347;
+    cursor: pointer;
+}
+
+
+
+.story-text p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-text p.active {
+    background-color: #edcf21;
+    box-shadow: 0 0 18px #ffd700;
+    font-weight: bold;
+}
+
+body.dark-mode .story-card {
+    background: #1e1e1e;
+    color: #f1f1f1;
+}
+
+body.dark-mode .story-text p {
+    color: #f1f1f1;
+}
+
+body.dark-mode .story-text p.active {
+    background-color: #edcf21;
+    box-shadow: 0 0 15px #ffd700;
+}
+
+.story-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.story-link img {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.story-link:hover img {
+    transform: scale(1.05);
+}
+
+.story-link h3 {
+    margin-top: 10px;
+}
+
+.story-link::after {
+    content: "👆 Click to read";
+    display: block;
+    font-size: 14px;
+    color: #777;
+}
+
+
+
+
+.coming-soon {
+    opacity: 0.6;
+}
+
+.soon-text {
+    font-weight: bold;
+    color: #ff7f50;
+}
+
+/* ---------- COLORS PAGE LAYOUT ---------- */
+
+.colors-layout {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 40px;
+    /* 👈 breathing space from screen edges */
+}
+
+/* Center wheel */
+.wheel-center {
+    display: flex;
+    justify-content: center;
+}
+
+/* Side palettes */
+.side-palette {
+    display: grid;
+    grid-template-columns: repeat(2, 80px);
+    gap: 18px;
+    justify-content: center;
+}
+
+/* Color squares */
+.color-tile {
+    width: 70px;
+    height: 70px;
+    background: var(--c);
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.color-tile:hover {
+    transform: scale(1.12);
+}
+
+/* ========== DARK MODE ========== */
+body.dark-mode {
+    --bg-main: #121212;
+    --text-main: #f1f1f1;
+
+    --header-bg: #1f1f1f;
+    --nav-bg: #2b2b2b;
+    --nav-shadow: #000;
+
+    --card-bg: #1e1e1e;
+    --highlight: #ffd700;
+}
+
+.dark-toggle {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.dark-toggle:hover {
+    transform: scale(1.15);
+}
+
+html {
+    scroll-behavior: smooth;
+}

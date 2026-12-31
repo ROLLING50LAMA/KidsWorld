@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Learn Colors - Kid's World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🎨 Learn Colors</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="alphabets.html">Alphabets</a>
+        <a href="numbers.html">Numbers</a>
+        <a href="colors.html">Colors</a>
+        <a href="games.html">Games</a>
+        <a href="stories.html#storiesTop">Stories</a>
+        <button id="darkToggle" class="dark-toggle">🌙</button>
+
+    </nav>
+
+    <section class="colors">
+        <h2>🎨 Color Wheel (Primary Colors)</h2>
+        <p>Click two colors to see the result</p>
+
+        <section class="colors-layout">
+
+            <!-- LEFT PALETTE -->
+            <div class="side-palette">
+                <div class="color-tile" style="--c:pink" onclick="playColor('pink')"></div>
+                <div class="color-tile" style="--c:brown" onclick="playColor('brown')"></div>
+                <div class="color-tile" style="--c:white" onclick="playColor('white')"></div>
+                <div class="color-tile" style="--c:black" onclick="playColor('black')"></div>
+            </div>
+
+
+            <div class="wheel-container">
+
+
+                <div class="wheel primary-wheel">
+                    <div class="slice red" onclick="selectPrimary('red')"></div>
+                    <div class="slice yellow" onclick="selectPrimary('yellow')"></div>
+                    <div class="slice blue" onclick="selectPrimary('blue')"></div>
+                </div>
+
+
+                <div class="wheel secondary-wheel">
+                    <div class="slice orange" onclick="playSecondary('orange')"></div>
+                    <div class="slice green" onclick="playSecondary('green')"></div>
+                    <div class="slice purple" onclick="playSecondary('purple')"></div>
+                </div>
+
+            </div>
+
+            <div class="side-palette">
+                <div class="color-tile" style="--c:orange" onclick="playColor('orange')"></div>
+                <div class="color-tile" style="--c:purple" onclick="playColor('purple')"></div>
+                <div class="color-tile" style="--c:green" onclick="playColor('green')"></div>
+                <div class="color-tile" style="--c:blue" onclick="playColor('blue')"></div>
+                <div class="color-tile" style="--c:yellow" onclick="playColor('yellow')"></div>
+                <div class="color-tile" style="--c:red" onclick="playColor('red')"></div>
+            </div>
+
+        </section>
+
+    </section>
+
+
+
+
+    <footer>
+        <p>© 2025 Kid's World</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stories - Kid's World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>📖 Stories - Kid's World</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="alphabets.html">Alphabets</a>
+        <a href="numbers.html">Numbers</a>
+        <a href="colors.html">Colors</a>
+        <a href="games.html">Games</a>
+        <a href="stories.html#storiesTop">Stories</a>
+        <button id="darkToggle" class="dark-toggle">🌙</button>
+    </nav>
+
+    <section class="content">
+        <h2 id="storiesTop">📖 Stories</h2>
+
+        <p>Tap the 📖 Read or 🔊 Listen buttons below to enjoy stories!</p>
+
+        <div class="story-grid">
+
+            <div class="story-card">
+                <a href="crow.html" class="story-link">
+                    <img src="assets/images/crow.png" alt="The Thirsty Crow">
+                    <h3>The Thirsty Crow</h3>
+                </a>
+                <button onclick="openStory('crow')">📖 Read</button>
+                <button onclick="playStory('crow')">🔊 Listen</button>
+            </div>
+
+            <div class="story-card">
+                <a href="sticks.html" class="story-link">
+                    <img src="assets/images/sticks.png" alt="The Bundle of Sticks">
+                    <h3>The Bundle of Sticks</h3>
+                </a>
+                <button onclick="openStory('sticks')">📖 Read</button>
+                <button onclick="playStory('sticks')">🔊 Listen</button>
+            </div>
+
+            <!-- <div class="story-card">
+            <img src="assets/images/tortoise.png" alt="The Tortoise and the Hare">
+            <h3>The Tortoise and the Hare</h3>
+            <button onclick="openStory('tortoise')">📖 Read</button>
+            <button onclick="playStory('tortoise')">🔊 Listen</button>
+        </div>
+
+        <div class="story-card">
+            <img src="assets/images/rabbit.png" alt="The Kind Rabbit">
+            <h3>The Kind Rabbit</h3>
+            <button onclick="openStory('rabbit')">📖 Read</button>
+            <button onclick="playStory('rabbit')">🔊 Listen</button>
+        </div> -->
+            <div class="story-card coming-soon">
+                <img src="assets/images/tortoise.png">
+                <h3>The Rabbit and the Tortoise</h3>
+                <p class="soon-text">✨ Coming Soon</p>
+            </div>
+            <div class="story-card coming-soon">
+                <img src="assets/images/rabbit.png">
+                <h3>The Kind Rabbit</h3>
+                <p class="soon-text">✨ Coming Soon</p>
+            </div>
+
+
+        </div>
+    </section>
+
+    <br><br><br><br>
+    <footer>
+        <p>© 2025 Kid's World</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
